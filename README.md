@@ -4,7 +4,7 @@
 
 ## Tải về
 
-**[Tải bộ cài cho Windows (239 MB)](https://github.com/tunguyen0592/dung-phim-vo-tri/releases/latest/download/Cai_dat_Dung_phim_Vo_Tri.exe)**
+**[Tải bộ cài cho Windows (239 MB)](https://tunguyen0592.github.io/dung-phim-vo-tri/)**
 
 Cần Windows 10 hoặc 11, loại 64-bit.
 

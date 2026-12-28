@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tải Dựng phim Vô Tri</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ứng dụng dựng phim cho Windows, có phụ đề tiếng Việt tự động và tách giọng nói khỏi nhạc.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14201f;color:#eef4f2;font:17px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:32px 20px 56px;display:grid;gap:32px}
+.dau{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
+h1{font:800 clamp(38px,6vw,58px)/1.05 "Baloo 2","Be Vietnam Pro",sans-serif;margin:0 0 12px}h2{font-size:21px;margin:0 0 8px}
+p{margin:0 0 14px}.anh{width:100%;border-radius:14px;display:block}
+button{font:800 19px/1 "Be Vietnam Pro",sans-serif;color:#fff;background:#d93a28;border:0;border-radius:12px;padding:19px 26px;cursor:pointer}button:hover{background:#c23020}button:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}button:disabled{background:#4a5b58;cursor:default}
+progress{width:100%;height:12px;accent-color:#ff9b3d;margin-top:16px;display:block}[hidden]{display:none!important}
+.nho{color:#b4c5c1;font-size:15px}.cot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}ol,ul{margin:0;padding-left:22px}li{margin:6px 0}
+@media(max-width:760px){.dau,.cot{grid-template-columns:minmax(0,1fr)}.anh{order:-1}button{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<section class="dau">
+ <div>
+  <h1>Dựng phim Vô Tri</h1>
+  <p>Cắt ghép, làm phụ đề, lồng tiếng và xuất phim ngay trên máy tính, không cần mạng.</p>
+  <button id="tai">Tải cho Windows</button>
+  <progress id="p" max="1" value="0" hidden></progress>
+  <p class="nho" id="tt" role="status" style="margin-top:12px">Bản 1.1, 239 MB. Windows 10 hoặc 11, loại 64-bit.</p>
+ </div>
+ <img class="anh" src="anh.jpg" alt="Cảnh trong phim mẫu Một ly thôi mà!">
+</section>
+<section class="cot">
+ <div><h2>Cách cài</h2><ol><li>Bấm nút tải và giữ trang này mở tới khi xong.</li><li>Mở tệp Cai_dat_Dung_phim_Vo_Tri.exe trong thư mục Tải xuống.</li><li>Nếu hiện "Windows protected your PC", bấm More info rồi Run anyway. Bộ cài chưa có chữ ký số nên Windows cảnh báo.</li></ol></div>
+ <div><h2>Trong ứng dụng có</h2><ul><li>Tự nghe và làm phụ đề tiếng Việt</li><li>Tách giọng nói khỏi nhạc và tiếng động</li><li>Thu lồng tiếng theo từng câu</li><li>Sẵn một phim mẫu 90 giây để thử</li></ul></div>
+</section>
+</main>
+<script>
+const TEP=['0','1','2','3','4','5'].map(i=>'tep/bo_cai_1.1_'+i+'.bin'),NANG=238861623,MA='7459d50f331ed63c3208f6f4a9538a960b9f19d1b19197a059f54db6c2cf2bdc';
+const $=i=>document.getElementById(i),noi=s=>$('tt').textContent=s;
+async function motPhan(u,o,bat,tien){for(let lan=0;;lan++){let k=bat;try{const r=await fetch(u);if(!r.ok)throw Error('mã '+r.status);const d=r.body.getReader();for(;;){const{done,value}=await d.read();if(done)return k;o.set(value,k);k+=value.length;tien(k)}}catch(e){if(lan>=3)throw e;noi('Mạng chập chờn, đang thử lại');await new Promise(r=>setTimeout(r,1500*(lan+1)))}}}
+$('tai').onclick=async()=>{const b=$('tai');b.disabled=true;$('p').hidden=false;try{const o=new Uint8Array(NANG);let k=0;for(const u of TEP)k=await motPhan(u,o,k,n=>{$('p').value=n/NANG;noi(`Đang tải ${(n/1e6).toFixed(0)} trên 239 MB. Giữ trang này mở nhé.`)});if(k!==NANG)throw Error('tệp chưa đủ');noi('Đang kiểm tra tệp');const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',o))].map(x=>x.toString(16).padStart(2,'0')).join('');if(h!==MA)throw Error('tệp tải về bị sai');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o],{type:'application/octet-stream'}));a.download='Cai_dat_Dung_phim_Vo_Tri.exe';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),12e4);noi('Tải xong. Mở tệp Cai_dat_Dung_phim_Vo_Tri.exe trong thư mục Tải xuống để cài.')}catch(e){noi('Chưa tải được: '+e.message+'. Hãy bấm tải lại.')}finally{b.disabled=false;b.textContent='Tải lại'}};
+</script>
+</body>
+</html>
