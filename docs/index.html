@@ -27,20 +27,20 @@ progress{width:100%;height:12px;accent-color:#ff9b3d;margin-top:16px;display:blo
   <p>Cắt ghép, làm phụ đề, lồng tiếng và xuất phim ngay trên máy tính, không cần mạng.</p>
   <button id="tai">Tải cho Windows</button>
   <progress id="p" max="1" value="0" hidden></progress>
-  <p class="nho" id="tt" role="status" style="margin-top:12px">Bản 1.1, 239 MB. Windows 10 hoặc 11, loại 64-bit.</p>
+  <p class="nho" id="tt" role="status" style="margin-top:12px">Bản 1.2, 400 MB. Windows 10 hoặc 11, loại 64-bit.</p>
  </div>
  <img class="anh" src="anh.jpg" alt="Cảnh trong phim mẫu Một ly thôi mà!">
 </section>
 <section class="cot">
  <div><h2>Cách cài</h2><ol><li>Bấm nút tải và giữ trang này mở tới khi xong.</li><li>Mở tệp Cai_dat_Dung_phim_Vo_Tri.exe trong thư mục Tải xuống.</li><li>Nếu hiện "Windows protected your PC", bấm More info rồi Run anyway. Bộ cài chưa có chữ ký số nên Windows cảnh báo.</li></ol></div>
- <div><h2>Trong ứng dụng có</h2><ul><li>Tự nghe và làm phụ đề tiếng Việt</li><li>Tách giọng nói khỏi nhạc và tiếng động</li><li>Thu lồng tiếng theo từng câu</li><li>Sẵn một phim mẫu 90 giây để thử</li></ul></div>
+ <div><h2>Trong ứng dụng có</h2><ul><li>Tự nghe và làm phụ đề tiếng Việt, kể cả từ clip tiếng Trung</li><li>Tách giọng nói khỏi nhạc và tiếng động</li><li>Thu lồng tiếng theo từng câu</li><li>Sẵn một phim mẫu 90 giây để thử</li></ul></div>
 </section>
 </main>
 <script>
-const TEP=['0','1','2','3','4','5'].map(i=>'tep/bo_cai_1.1_'+i+'.bin'),NANG=238861623,MA='7459d50f331ed63c3208f6f4a9538a960b9f19d1b19197a059f54db6c2cf2bdc';
+const TEP=Array.from({length:9},(_,i)=>'tep/bo_cai_1.2_'+String(i).padStart(2,'0')+'.bin'),NANG=399824301,MA='6817ebcbcddc6aa8cbcaafe55bec808460017241b917ab1c1fab9c69e1033da8';
 const $=i=>document.getElementById(i),noi=s=>$('tt').textContent=s;
 async function motPhan(u,o,bat,tien){for(let lan=0;;lan++){let k=bat;try{const r=await fetch(u);if(!r.ok)throw Error('mã '+r.status);const d=r.body.getReader();for(;;){const{done,value}=await d.read();if(done)return k;o.set(value,k);k+=value.length;tien(k)}}catch(e){if(lan>=3)throw e;noi('Mạng chập chờn, đang thử lại');await new Promise(r=>setTimeout(r,1500*(lan+1)))}}}
-$('tai').onclick=async()=>{const b=$('tai');b.disabled=true;$('p').hidden=false;try{const o=new Uint8Array(NANG);let k=0;for(const u of TEP)k=await motPhan(u,o,k,n=>{$('p').value=n/NANG;noi(`Đang tải ${(n/1e6).toFixed(0)} trên 239 MB. Giữ trang này mở nhé.`)});if(k!==NANG)throw Error('tệp chưa đủ');noi('Đang kiểm tra tệp');const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',o))].map(x=>x.toString(16).padStart(2,'0')).join('');if(h!==MA)throw Error('tệp tải về bị sai');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o],{type:'application/octet-stream'}));a.download='Cai_dat_Dung_phim_Vo_Tri.exe';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),12e4);noi('Tải xong. Mở tệp Cai_dat_Dung_phim_Vo_Tri.exe trong thư mục Tải xuống để cài.')}catch(e){noi('Chưa tải được: '+e.message+'. Hãy bấm tải lại.')}finally{b.disabled=false;b.textContent='Tải lại'}};
+$('tai').onclick=async()=>{const b=$('tai');b.disabled=true;$('p').hidden=false;try{const o=new Uint8Array(NANG);let k=0;for(const u of TEP)k=await motPhan(u,o,k,n=>{$('p').value=n/NANG;noi(`Đang tải ${(n/1e6).toFixed(0)} trên 400 MB. Giữ trang này mở nhé.`)});if(k!==NANG)throw Error('tệp chưa đủ');noi('Đang kiểm tra tệp');const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',o))].map(x=>x.toString(16).padStart(2,'0')).join('');if(h!==MA)throw Error('tệp tải về bị sai');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o],{type:'application/octet-stream'}));a.download='Cai_dat_Dung_phim_Vo_Tri.exe';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),12e4);noi('Tải xong. Mở tệp Cai_dat_Dung_phim_Vo_Tri.exe trong thư mục Tải xuống để cài.')}catch(e){noi('Chưa tải được: '+e.message+'. Hãy bấm tải lại.')}finally{b.disabled=false;b.textContent='Tải lại'}};
 </script>
 </body>
 </html>
